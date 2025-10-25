@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevBank - Dashboard V2</title>
+  <link rel="stylesheet" href="./css/dashboard.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <header class="dash-header">
+      <div class="profile">
+        <div class="avatar-wrap">
+          <img id="avatar-img" src="./img/default-avatar.png" alt="avatar" />
+        </div>
+        <div>
+          <h2>Bem-vindo, <span id="user-name"></span></h2>
+          <button id="change-avatar-btn" class="small">Alterar avatar</button>
+          <input type="file" id="avatar-input" accept="image/*" style="display:none" />
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="saldo-box">
+          <small>Saldo atual</small>
+          <p id="saldo">R$ 0,00</p>
+        </div>
+        <button id="logout-btn" class="danger">Sair</button>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <section class="actions-panel">
+        <div class="card">
+          <h3>Depositar</h3>
+          <button id="depositar-btn">💸 Depositar</button>
+        </div>
+
+        <div class="card">
+          <h3>PIX / Transferência</h3>
+          <form id="pix-form">
+            <input type="text" id="pix-recipient" placeholder="Destinatário (ex: fulano@bank)" />
+            <input type="text" id="pix-amount" placeholder="Valor (ex: 50.00)" />
+            <input type="text" id="pix-note" placeholder="Descrição (opcional)" />
+            <button type="submit">Enviar PIX</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Histórico</h3>
+          <div class="history-controls">
+            <button id="export-csv">Exportar CSV</button>
+            <button id="clear-history" class="danger">Limpar histórico</button>
+          </div>
+          <ul id="history-list" class="history-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>
